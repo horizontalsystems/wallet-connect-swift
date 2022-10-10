@@ -2,13 +2,13 @@
 import PackageDescription
 
 let package = Package(
-    name: "WalletConnect",
+    name: "WalletConnectV1",
     platforms: [
         .iOS(.v13),
         .macOS(.v10_13),
     ],
     products: [
-        .library(name: "WalletConnect", targets: ["WalletConnect"]),
+        .library(name: "WalletConnectV1", targets: ["WalletConnectV1"]),
     ],
     dependencies: [
         .package(url: "https://github.com/krzyzanowskim/CryptoSwift", from: "1.1.0"),
@@ -18,7 +18,7 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "WalletConnect",
+            name: "WalletConnectV1",
             dependencies: [
                 "CryptoSwift",
                 "PromiseKit",
