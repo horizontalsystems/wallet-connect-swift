@@ -11,9 +11,9 @@ import Security
 public struct WCEncryptor {
     public static func encrypt(data: Data, with key: Data) throws -> WCEncryptionPayload {
         let ivBytes = randomBytes(16)
-        let keyBytes = key.bytes
+        let keyBytes: [UInt8] = key.bytes
         let aesCipher = try AES(key: keyBytes, blockMode: CBC(iv: ivBytes))
-        let cipherInput = data.bytes
+        let cipherInput: [UInt8] = data.bytes
         let encryptedBytes = try aesCipher.encrypt(cipherInput)
 
         let data = encryptedBytes.toHexString()
@@ -24,15 +24,15 @@ public struct WCEncryptor {
     }
 
     public static func decrypt(payload: WCEncryptionPayload, with key: Data) throws -> Data {
-        let keyBytes = key.bytes
+        let keyBytes: [UInt8] = key.bytes
         let computedHmac = try computeHMAC(payload: payload.data, iv: payload.iv, key: keyBytes)
 
         guard computedHmac == payload.hmac else {
             throw WCError.badServerResponse
         }
 
-        let dataBytes = Data(hex: payload.data).bytes
-        let ivBytes = Data(hex: payload.iv).bytes
+        let dataBytes: [UInt8] = Data(hex: payload.data).bytes
+        let ivBytes: [UInt8] = Data(hex: payload.iv).bytes
         let aesCipher = try AES(key: keyBytes, blockMode: CBC(iv: ivBytes))
         let decryptedBytes = try aesCipher.decrypt(dataBytes)
 
